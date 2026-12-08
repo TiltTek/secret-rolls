@@ -1,8 +1,17 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `tilttek/secret-rolls` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.2.4-alpha - 2026-12-08
+
+### Added
+
+- `SecretRolls` takes a PSR-20 clock, last: the moment of a roll given none, of a reveal and of a closing. Symfony's
+  global clock, `Clock::get()`, by default, no longer the system's time. `psr/clock` and `symfony/clock` are required.
 
 ## 0.2.3-alpha - 2026-11-24
 

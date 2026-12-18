@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=3c29e7160e236b450061fc97a072ed6a51fc42588adf625ba7cd25f65cd56bf6 -->
+<!-- phil-dev source-sha256=6dcde4926163653a93103f7914e16000299af394bfeb9ca0a91bfe8c4856b995 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,26 @@ Tous les changements notables de `tilttek/secret-rolls` sont consignés dans ce 
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.3.0-alpha - 2026-12-18
 
-La prochaine version est la 0.2.4-alpha.
+### Ajouté
+
+- Les modes de jet, `RollMode`, comme Foundry VTT les nomme : public, meneur (`/gmroll`), aveugle (`/blindroll`) et
+  pour soi (`/selfroll`) ; `RollMode::fromCommand()` lit une commande de clavardage, formes courtes comprises, et
+  `RollMode::command()` l'écrit. `SecretRolls::roll()` prend le mode en dernier, celui du meneur par défaut : un jet
+  public est révélé aussitôt, les autres sont engagés de la même façon et révélés de la même façon. Un jet pour soi
+  nomme son lanceur.
+- `SecretRolls::view()` : ce qu'une personne voit d'un jet, son ouverture une fois révélée, ou avant quand son mode la
+  lui montre. Un jet aveugle n'est montré à personne, meneur compris, avant sa révélation.
+- L'entrée d'engagement du journal publie le mode avec l'engagement, et son hachage le couvre : le mode ne peut plus
+  être changé après coup. `HiddenRoll` garde son mode et l'écrit dans `toArray()`.
+
+### Modifié
+
+- Une entrée écrite avant les modes garde son hachage et se lit sans mode ; un jet caché gardé avant eux se lit comme
+  celui du meneur.
+
+## 0.2.4-alpha - 2026-12-08
 
 ### Ajouté
 

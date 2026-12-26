@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6dcde4926163653a93103f7914e16000299af394bfeb9ca0a91bfe8c4856b995 -->
+<!-- phil-dev source-sha256=ff6bf584f2189cd00201275ea98cded829bd1d206645c032f0f56e1e07c7e446 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,21 @@
 Tous les changements notables de `tilttek/secret-rolls` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- Exige `tilttek/dice` 0.4.0-alpha, sa dernière version de sécurité ; les versions antérieures ne sont plus acceptées.
+- `RollVerifier::verify()` écrivait deux fois en JSON le résultat publié avant de savoir si c'était celui du jet : un
+  résultat énorme prenait encore autant de mémoire, et `verifyPublished()` lançait une `JsonException` pour un résultat
+  qui n'est pas en UTF-8. Le jet est maintenant refait d'abord, dans les limites des dés, et le résultat comparé tel
+  quel.
+- `SceneJournal::problems()` ne recopie plus la liste des problèmes à chaque jet révélé.
 
 ## 0.3.0-alpha - 2026-12-18
 

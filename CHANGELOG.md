@@ -6,6 +6,20 @@ All notable changes to `tilttek/secret-rolls` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.1-alpha - 2026-12-26
+
+### Changed
+
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Security
+
+- Requires `tilttek/dice` 0.4.0-alpha, its latest security release; earlier versions are no longer accepted.
+- `RollVerifier::verify()` wrote the published result as JSON twice before knowing whether it was the roll's: a huge one
+  took as much memory again, and `verifyPublished()` threw a `JsonException` for one that is not UTF-8. The roll is now
+  made again first, within the limits of the dice, and the result compared as it is.
+- `SceneJournal::problems()` no longer copies the list of the problems at each roll revealed.
+
 ## 0.3.0-alpha - 2026-12-18
 
 ### Added

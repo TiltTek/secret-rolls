@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=ff6bf584f2189cd00201275ea98cded829bd1d206645c032f0f56e1e07c7e446 -->
+<!-- phil-dev source-sha256=a609387b0f535caf77ba847ff33e2e5ff40ec9fea59561f360f5367f639e1bf0 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,15 @@
 Tous les changements notables de `tilttek/secret-rolls` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2026-12-29
+
+### Ajouté
+
+- `SecretRolls::decoy()` lance un leurre, pour qu'un engagement au journal ne dise plus à la table qu'un jet qui compte
+  a eu lieu : son entrée a la forme et la taille de toute autre, et son ouverture, scellée sous le même engagement, dit
+  que c'est un leurre une fois révélée (`RollOpening::$decoy`). Les ouvertures et les engagements des autres jets ne
+  changent pas. Une version antérieure refuse un journal qui révèle un leurre.
 
 ## 0.3.1-alpha - 2026-12-26
 

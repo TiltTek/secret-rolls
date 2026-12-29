@@ -6,6 +6,15 @@ All notable changes to `tilttek/secret-rolls` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2026-12-29
+
+### Added
+
+- `SecretRolls::decoy()` rolls a decoy, so that a commitment in the journal no longer tells the table that a roll that
+  matters took place: its entry has the form and the size of any other, and its opening, sealed under the same
+  commitment, says it is a decoy once revealed (`RollOpening::$decoy`). The openings and commitments of the other rolls
+  are unchanged. An earlier version refuses a journal that reveals a decoy.
+
 ## 0.3.1-alpha - 2026-12-26
 
 ### Changed
